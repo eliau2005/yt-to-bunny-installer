@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Playlist data (runtime state / datasets)
+playlist*.json
+
+# YouTube auth cookies (secret — never commit)
+cookies*.txt
+proxies.txt
+
+# Runtime sentinel / coordination files
+.no-wait-mode
+.active-buttons-msg-id
+.aria2c-preset
+.player-client-preset
+.parallel-preset
+.choice-*.json
+.playlist-pending.json
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

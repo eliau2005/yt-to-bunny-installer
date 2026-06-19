@@ -1,0 +1,20 @@
+[Unit]
+Description=YouTube -> Bunny Telegram pipeline (yt-to-bunny)
+Documentation=https://github.com/eliau2005/yt-to-bunny-installer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__DIR__
+ExecStart=__NODE__ bot-listener.js
+Restart=always
+RestartSec=5
+# Keep PATH so spawned tools (yt-dlp, deno, aria2c, ffmpeg, ffprobe) resolve.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
