@@ -127,8 +127,9 @@ step "Ensuring Deno (yt-dlp JS-challenge solver — mandatory)"
 if command -v deno >/dev/null 2>&1; then
     ok "deno $(deno --version 2>/dev/null | head -n1 | awk '{print $2}') already installed"
 else
-    $SUDO env DENO_INSTALL=/usr/local sh -c "$(curl -fsSL https://deno.land/install.sh)" -- -y >/dev/null 2>&1 || \
-        $SUDO env DENO_INSTALL=/usr/local sh -c "$(curl -fsSL https://deno.land/install.sh)"
+    # Verified form from REQUIREMENTS.md — installs deno into /usr/local/bin.
+    $SUDO env DENO_INSTALL=/usr/local sh -c "$(curl -fsSL https://deno.land/install.sh)"
+    hash -r 2>/dev/null || true
     if command -v deno >/dev/null 2>&1; then
         ok "deno installed to /usr/local/bin"
     else
